@@ -1,0 +1,1 @@
+Welcome to the mod-guild-village wiki! If you are new to this project, it is strongly recommended to take the time to read through each section to get a better understanding of what you can or can't do with Guild Village as well as how best to configure your setup for success.

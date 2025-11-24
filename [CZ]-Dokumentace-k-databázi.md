@@ -1,5 +1,5 @@
 # **WIP**
-# **Základní nastavení**
+# Základní nastavení
 ## gv_guild  
 ## gv_creature_template
 ## gv_gameobject_template

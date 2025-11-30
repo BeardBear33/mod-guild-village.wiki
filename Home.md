@@ -131,7 +131,7 @@ If you are new to this project, it is strongly recommended to take the time to r
 * Tested with MySQL 8.4.x; older versions may require adjustments to data types or indexes  
 * Designed to be independent of core tables (except for references to guilds/players where necessary)  
 
-### Player Commands
+## Player Commands
 .village teleport / tp  
 .v teleport / tp  
 ➝ Teleports to the guild village.  
@@ -177,7 +177,7 @@ If you are new to this project, it is strongly recommended to take the time to r
 > If more than one quest is enabled, pagination is used to switch between the quest pages.  
 > Example: .village questweekly 5  
 
-### Admin Commands  
+## Admin Commands  
 .gv list [PAGE]   
 ➝ Lists the guild name and its ID  
 Example: .gv list 15  

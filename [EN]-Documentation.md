@@ -28,8 +28,8 @@
 .v expedition / e  
 ➝ show expedition status  
 
-.village back / b  
-.v back / b  
+.village back
+.v back
 ➝ Teleports you back to your last position after using .v tp  
 > Only in the open world.  
 

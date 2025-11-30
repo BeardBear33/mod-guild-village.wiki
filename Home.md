@@ -231,4 +231,5 @@ Example (with respawn): `.gv exobject vendor_armorer 178123 2 300`
 
 > Notes:  
 > - All “add” commands take **coordinates and orientation from the player’s current position**, store **map=37** and layout `base` (for expansions, `expansion_key` as specified).  
-> - `reset` applies **instantly** (live creatures and objects vanish immediately) and performs a **live reinstallation** of the base layout.
+> - `reset` applies **instantly** (live creatures and objects vanish immediately) and performs a **live reinstallation** of the base layout.  
+> - However, a server restart is always recommended to avoid visual duplication of objects or NPCs.

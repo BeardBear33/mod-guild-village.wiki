@@ -28,8 +28,8 @@
 .v expedition / e  
 ➝ Zobrazí stav expedice  
 
-.village back / b   
-.v back / b   
+.village back 
+.v back  
 ➝ Teleportuje na poslední pozici po příkazu .v tp   
 > Funguje pouze v otevřeném světě   
 

@@ -1,4 +1,4 @@
-# **WIP**
+# Příkazy
 ## Příkazy pro hráče
 .village teleport / tp  
 .v teleport / tp  
@@ -102,7 +102,7 @@ Příklad (s respawnem): `.gv exobject vendor_armorer 178123 2 300`
 
 ---
 
-# Základní nastavení
+# Základní nastavení [DB]
 Pokud je za názvem tabulky uvedeno [LOG], jde o tabulku pro důležité zápisy, do kterých není vhodné dělat vlastní změny.
 
 ## gv_guild [LOG]
@@ -119,7 +119,7 @@ Pozn.: Pokud zde přidáte záznam až po vytvoření vesnice, GAMEOBJECT se nes
 
 ---
 
-# Nastavení vylepšení vesnice
+# Nastavení vylepšení vesnice [DB]
 
 ## gv_upgrade_catalog
 * id = Katalogové číslo (doporučuji vysoké hodnoty pro vlastní záznamy kvůli bezpečnosti updatů).  
@@ -170,13 +170,13 @@ Log nákupů pro každou guildu (blokuje duplicitní instalace stejného `expans
   * Položka v katalogu se frakci zobrazí jen tehdy, když pro její `expansion_key` existuje obsah pro danou frakci (nebo neutrální = 0). 
 
 ---
-# Stav měny pro guildy
+# Stav měny pro guildy [DB]
 ## gv_currency
 ---
-# Nastavení dropu currency
+# Nastavení dropu currency [DB]
 ## gv_loot
 ---
-# Nastavení Expedic
+# Nastavení Expedic [DB]
 ## gv_expedition_active
 ## gv_expedition_catalog
 ## gv_expedition_gear_catalog
@@ -186,28 +186,28 @@ Log nákupů pro každou guildu (blokuje duplicitní instalace stejného `expans
 ## gv_expedition_mission_cost
 ## gv_expedition_requirements
 ---
-# Nastavení úkolů
+# Nastavení úkolů [DB]
 ## gv_guild_quests
 ## gv_quest_catalog
 ## gv_quest_creature_multi
 --
-# Nastavení produkce
+# Nastavení produkce [DB]
 ## gv_production_active
 ## gv_production_catalog
 ## gv_production_upgrade
 --
-# Nastavení teleportéru
+# Nastavení teleportéru [DB]
 ## gv_teleport_menu
 ## gv_teleport_player
 
 ---
-# Stav měny pro guildy
+# Stav měny pro guildy [DB]
 ## gv_currency [LOG]
 ---
-# Nastavení dropu currency
+# Nastavení dropu currency [DB]
 ## gv_loot
 ---
-# Nastavení Expedic
+# Nastavení Expedic [DB]
 ## gv_expedition_active [LOG]
 ## gv_expedition_catalog
 ## gv_expedition_gear_catalog
@@ -217,17 +217,17 @@ Log nákupů pro každou guildu (blokuje duplicitní instalace stejného `expans
 ## gv_expedition_mission_cost
 ## gv_expedition_requirements
 ---
-# Nastavení úkolů
+# Nastavení úkolů [DB]
 ## gv_guild_quests [LOG]
 ## gv_quest_catalog
 ## gv_quest_creature_multi
 --
-# Nastavení produkce
+# Nastavení produkce [DB]
 ## gv_production_active [LOG]
 ## gv_production_catalog
 ## gv_production_upgrade
 --
-# Nastavení teleportéru
+# Nastavení teleportéru [DB]
 ## gv_teleport_menu
 ## gv_teleport_player [LOG]
 ## gv_teleport_back [LOG]

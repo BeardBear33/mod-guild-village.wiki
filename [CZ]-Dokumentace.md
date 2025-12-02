@@ -256,19 +256,19 @@ Při první instalaci modulu je proveden seed pro všechny aktuální guildy a j
 ## gv_quest_catalog
 ## gv_quest_creature_multi
 
---
+---
 
 # Nastavení produkce [DB]
 ## gv_production_active [LOG]
 ## gv_production_catalog
 ## gv_production_upgrade [LOG]
 
---
+---
 
 # Nastavení teleportační platformy [DB]
 ## gv_teleport_menu
 
---
+---
 
 # Teleport příkaz [DB]
 ## gv_teleport_player [LOG]

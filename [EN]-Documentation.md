@@ -120,6 +120,7 @@ Defines which GAMEOBJECTs should spawn when a village is created.
 Note: If you add a record here after the village has already been created, the GAMEOBJECT will not spawn retroactively.
 
 ---
+
 # Village upgrade settings [DB]
 
 ## gv_upgrade_catalog
@@ -168,3 +169,104 @@ Purchase log for each guild (prevents duplicate installations of the same `expan
 * spawntimesecs = If the GO does not respawn, set 0; otherwise the respawn time.  
 * faction = Which faction the upgrade is available to and will be installed for: 0 = both, 1 = Alliance, 2 = Horde.  
   * The catalog item is shown to a faction only if there is content for its `expansion_key` for that faction (or neutral = 0).
+
+---
+
+# Currency state for guilds [DB]
+## gv_currency [LOG]
+Log of the currency state for each guild that owns a guild village.
+To change values, use an admin command, for example:
+* .gv set guildId material4 62
+* .gv set guildId material4 -62
+
+---
+
+# Currency drop settings [DB]
+## gv_loot
+* entry = Creature ID from which the player should receive the material.  
+* currency = Material selection  
+  * material1  
+  * material2  
+  * material3  
+  * material4  
+  * random = Randomly selects 2–4 materials and distributes the following min-max amount between them.  
+* chance = Setting the chance whether we get any material at all or not.  
+* min_amount = Minimum amount we receive if the chance roll is successful.  
+* max_amount = Maximum amount we receive if the chance roll is successful.  
+
+---
+
+# Expedition settings [DB]
+## gv_expedition_active [LOG]
+Record for currently ongoing and completed expeditions.  
+
+## gv_expedition_guild [LOG]
+Record of how many heroes a guild has purchased, how many are currently sent on expeditions, and the maximum number it can purchase.  
+Their currently purchased ilvl upgrades. Warning: do not edit anything here.  
+
+## gv_expedition_loot [LOG]
+List of items obtained from expeditions for their subsequent distribution.  
+
+## gv_expedition_member_watch [LOG]
+Used for the config key "GuildVillage.Expeditions.LootMinMemberAgeDays".  
+Each player has the date and time they joined the guild stored here, so they cannot easily trade expedition items.  
+If a player changes guild or leaves it, the table updates itself.  
+On the first installation of the module, a seed is performed for all current guilds and their members on the server with the date 2025-10-01 00:00:00  
+
+## gv_expedition_catalog
+* slot = Warning: you must not exceed the limit of 25 heroes, otherwise the success chance will not work correctly.  
+* label_cs = Arbitrary hero name, shown only when purchasing. Warning: also fill in label_en, it can be the same name.  
+* label_en = Arbitrary hero name, shown only when purchasing. Warning: also fill in label_cs, it can be the same name.  
+* cost_mat1..4 = Cost in materials 1–4  
+  * If it is 0, no material is required to purchase.  
+* cost_gold = Cost in gold  
+  * If it is 0, no gold is required to purchase.  
+* succesChance = Base expedition success chance (in %) when sending a given number of heroes (`slot`). If no row exists for the given number of heroes, 100% is used. The value is internally capped at a maximum of 100%.  
+  * 1–5 = Normal + Heroic dungeons  
+  * 6–10 = 10-man raid  
+  * 11–25 = 25-man raid  
+
+## gv_expedition_gear_catalog
+* tier_ilvl = Value used in gv_expedition_requirements for specific dungeons/raids.  
+* label_cs = Arbitrary catalog item name. Warning: also fill in label_en, it can be the same name.  
+* label_en = Arbitrary catalog item name. Warning: also fill in label_cs, it can be the same name.  
+* cost_mat1..4 = Cost in materials 1–4  
+  * If it is 0, no material is required to purchase.  
+* cost_gold = Cost in gold  
+  * If it is 0, no gold is required to purchase.  
+* enabled = Useful if you have phased content and do not want to allow sending expeditions to higher raids/dungeons than your current phase.  
+  * If you set 0 for a given tier_ilvl, you must also set 0 for all following tier_ilvl values.  
+
+## gv_expedition_mission_cost
+* mission_name = Arbitrary mission name in the catalog.  
+* cost_mat1..4 = Cost in materials 1–4  
+  * If it is 0, no material is required to purchase.  
+* cost_gold = Cost in gold  
+  * If it is 0, no gold is required to purchase.  
+* last_update = Informational date and time in case of an adjustment. It is set automatically; there is no need to fill anything in.  
+
+## gv_expedition_requirements
+* mission_name = Must match mission_name in gv_expedition_mission_cost.  
+* ilvl = Required ilvl for the mission to appear in the catalog; it must use a specific value from gv_expedition_gear_catalog.  
+* heroes = Minimum number of heroes required to send them on the mission and to display the mission in the catalog.  
+
+---
+
+# Nastavení úkolů [DB]
+## gv_guild_quests
+## gv_quest_catalog
+## gv_quest_creature_multi
+
+---
+
+# Nastavení produkce [DB]
+## gv_production_active
+## gv_production_catalog
+## gv_production_upgrade
+
+---
+
+# Nastavení teleportéru [DB]
+## gv_teleport_menu
+## gv_teleport_player
+## gv_teleport_back [LOG]

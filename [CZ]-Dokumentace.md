@@ -168,66 +168,108 @@ Log nákupů pro každou guildu (blokuje duplicitní instalace stejného `expans
 * spawntimesecs = Pokud se GO nerespawnuje, nastavte 0; jinak čas respawnu.  
 * faction = Pro kterou frakci je upgrade dostupný a bude nainstalován: 0 = obě, 1 = Alliance, 2 = Horde.  
   * Položka v katalogu se frakci zobrazí jen tehdy, když pro její `expansion_key` existuje obsah pro danou frakci (nebo neutrální = 0). 
+  
+---
 
----
-# Stav měny pro guildy [DB]
-## gv_currency
----
-# Nastavení dropu currency [DB]
-## gv_loot
----
-# Nastavení Expedic [DB]
-## gv_expedition_active
-## gv_expedition_catalog
-## gv_expedition_gear_catalog
-## gv_expedition_guild
-## gv_expedition_loot
-## gv_expedition_member_watch
-## gv_expedition_mission_cost
-## gv_expedition_requirements
----
-# Nastavení úkolů [DB]
-## gv_guild_quests
-## gv_quest_catalog
-## gv_quest_creature_multi
---
-# Nastavení produkce [DB]
-## gv_production_active
-## gv_production_catalog
-## gv_production_upgrade
---
-# Nastavení teleportéru [DB]
-## gv_teleport_menu
-## gv_teleport_player
-
----
 # Stav měny pro guildy [DB]
 ## gv_currency [LOG]
+Log stavu měny pro každou guildu, která vlastní guildovní vesnici.  
+Pro změnu hodnot používejte admin příkaz, například:  
+* .gv set guildId material4 62  
+* .gv set guildId material4 -62  
+
 ---
+
 # Nastavení dropu currency [DB]
 ## gv_loot
+* entry = ID creatury, ze které má hráč dostávat materiál.  
+* currency = Volba materiálu  
+  * material1  
+  * material2  
+  * material3  
+  * material4  
+  * random = Náhodně vybere 2–4 materiály, mezi které rozpočítá následné min-max množství.  
+* chance = Nastavení šance, zda vůbec nějaký materiál získáme nebo ne.  
+* min_amount = Minimální množství, které v případě úspěšné šance dostaneme.  
+* max_amount = Maximální množství, které v případě úspěšné šance dostaneme.  
+ 
 ---
-# Nastavení Expedic [DB]
+
+# Nastavení expedic [DB]
 ## gv_expedition_active [LOG]
-## gv_expedition_catalog
-## gv_expedition_gear_catalog
-## gv_expedition_guild
+Záznam pro právě probíhající a dokončené expedice.  
+
+## gv_expedition_guild [LOG]
+Záznam o tom, kolik hrdinů má guilda zakoupeno a odesláno na expedice, a jaký je maximální počet, který může zakoupit.  
+Jejich aktuálně zakoupené ilvl vylepšení. Pozor, zde nic neupravujte.  
+
 ## gv_expedition_loot [LOG]
+Seznam předmětů, které byly získány z expedic, pro jejich následnou distribuci.  
+
 ## gv_expedition_member_watch [LOG]
+Slouží pro config klíč „GuildVillage.Expeditions.LootMinMemberAgeDays“.  
+Každý hráč má zde uložené datum a čas, kdy se přidal do guildy, aby nemohli snadno tradovat předměty z expedic.  
+Pokud hráč změní guildu nebo ji opustí, tabulka se sama aktualizuje.  
+Při první instalaci modulu je proveden seed pro všechny aktuální guildy a jejich členy na serveru s datem 10.1.2025 00:00:00  
+
+## gv_expedition_catalog
+* slot = Pozor, nesmíte překročit limit 25 hrdinů, jinak vám nebude správně fungovat šance na úspěch.  
+* label_cs = Libovolné jméno pro hrdinu, zobrazuje se jenom při nakupování. Pozor, vyplňte i label_en, klidně stejným jménem.  
+* label_en = Libovolné jméno pro hrdinu, zobrazuje se jenom při nakupování. Pozor, vyplňte i label_cs, klidně stejným jménem.  
+* cost_mat1..4 = Cena v materiálech 1–4  
+  * Pokud je 0, nebude vyžadovat žádný materiál k zakoupení.  
+* cost_gold = Cena ve zlatě  
+  * Pokud je 0, nebude vyžadovat žádné zlato k zakoupení.  
+* succesChance = Základní šance na úspěch expedice (v %) při odeslání daného počtu hrdinů (`slot`). Pokud pro daný počet hrdinů neexistuje řádek, použije se 100 %. Hodnota je interně omezena na maximum 100 %.  
+  * 1–5 = Normal + Heroic dungeony  
+  * 6–10 = Raid 10-man  
+  * 11–25 = Raid 25-man  
+
+## gv_expedition_gear_catalog
+* tier_ilvl = Hodnota, která se používá v gv_expedition_requirements pro specifické dungeony/raidy.  
+* label_cs = Libovolný název položky v katalogu. Pozor, vyplňte i label_en, klidně stejným názvem.  
+* label_en = Libovolný název položky v katalogu. Pozor, vyplňte i label_cs, klidně stejným názvem.  
+* cost_mat1..4 = Cena v materiálech 1–4  
+  * Pokud je 0, nebude vyžadovat žádný materiál k zakoupení.  
+* cost_gold = Cena ve zlatě  
+  * Pokud je 0, nebude vyžadovat žádné zlato k zakoupení.  
+* enabled = Vhodné, pokud máte fázovaný content a nechcete povolit posílání expedic do vyšších raidů/dungeonů, než je vaše aktuální fáze.  
+  * Pokud nastavíte 0 u některého tier_ilvl, je nutné dát 0 i pro všechny jeho následující tier_ilvl.  
+
 ## gv_expedition_mission_cost
+* mission_name = Libovolný název mise v katalogu.  
+* cost_mat1..4 = Cena v materiálech 1–4  
+  * Pokud je 0, nebude vyžadovat žádný materiál k zakoupení.  
+* cost_gold = Cena ve zlatě  
+  * Pokud je 0, nebude vyžadovat žádné zlato k zakoupení.  
+* last_update = Pouze orientační datum a čas v případě úpravy. Nastavuje se sám, není nutné něco vyplňovat.  
+
 ## gv_expedition_requirements
+* mission_name = Musí se shodovat s mission_name v gv_expedition_mission_cost.  
+* ilvl = Požadovaný ilvl, při kterém se mise zobrazí v katalogu. Musí mít konkrétní hodnotu z gv_expedition_gear_catalog.  
+* heroes = Minimální počet hrdinů potřebných k odeslání na misi a zobrazení v katalogu.  
+
 ---
+
 # Nastavení úkolů [DB]
 ## gv_guild_quests [LOG]
 ## gv_quest_catalog
 ## gv_quest_creature_multi
+
 --
+
 # Nastavení produkce [DB]
 ## gv_production_active [LOG]
 ## gv_production_catalog
-## gv_production_upgrade
+## gv_production_upgrade [LOG]
+
 --
-# Nastavení teleportéru [DB]
+
+# Nastavení teleportační platformy [DB]
 ## gv_teleport_menu
+
+--
+
+# Teleport příkaz [DB]
 ## gv_teleport_player [LOG]
 ## gv_teleport_back [LOG]

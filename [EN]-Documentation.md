@@ -316,7 +316,21 @@ List of purchased upgrades for each guild.
 
 ---
 
-# Nastavení teleportéru [DB]
+# Teleport platform settings [DB]
 ## gv_teleport_menu
-## gv_teleport_player
+* id = Catalog number  
+* teleporter_entry = Must always be 990203  
+* label_cs = Name of the menu entry (must not be empty).  
+* label_en = Name of the menu entry (must not be empty).  
+* x/y/z/o = Position to which it teleports you (usually the position of another added platform in `gv_expansion_gameobjects`)  
+* sort_index = Row ordering in the teleporter menu.  
+* expansion_required = If the teleport should be unlocked only with a certain expansion. `expansion_key` from `gv_upgrade_catalog`  
+
+---
+
+# Teleport Command [DB]
+## gv_teleport_player [LOG]
+Records a new teleport point for the player when using the `.v tp set` command.  
+
 ## gv_teleport_back [LOG]
+Records the return position after using the `.v tp` command for the `.v back` command.  

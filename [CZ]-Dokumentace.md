@@ -1,5 +1,5 @@
-# Příkazy
-## ***Příkazy pro hráče***
+# *Příkazy*
+## Příkazy pro hráče
 .village teleport / tp  
 .v teleport / tp  
 ➝ Teleportuje do guild vesnice.  

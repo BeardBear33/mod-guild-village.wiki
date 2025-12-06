@@ -45,6 +45,10 @@
 > Pokud je povolen více jak 1 úkol tak se používá stránkování pro přepínání stránek s úkoly.   
 > Příklad: .village questweekly 5  
 
+.village aoeloot  
+.v aoeloot  
+➝ Zapíná nebo vypíná AoE loot  
+
 ## Admin Příkazy  
 .gv list [PAGE]  
 ➝ Vypíše název guildy a její ID   
@@ -226,7 +230,7 @@ Při první instalaci modulu je proveden seed pro všechny aktuální guildy a j
   * 11–25 = Raid 25-man  
 
 ## gv_expedition_gear_catalog
-* tier_ilvl = Hodnota, která se používá v gv_expedition_requirements pro specifické dungeony/raidy.  
+* tier_ilvl = Hodnota, která se používá v `gv_expedition_requirements` pro specifické dungeony/raidy.  
 * label_cs = Libovolný název položky v katalogu. Pozor, vyplňte i label_en, klidně stejným názvem.  
 * label_en = Libovolný název položky v katalogu. Pozor, vyplňte i label_cs, klidně stejným názvem.  
 * cost_mat1..4 = Cena v materiálech 1–4  
@@ -245,16 +249,57 @@ Při první instalaci modulu je proveden seed pro všechny aktuální guildy a j
 * last_update = Pouze orientační datum a čas v případě úpravy. Nastavuje se sám, není nutné něco vyplňovat.  
 
 ## gv_expedition_requirements
-* mission_name = Musí se shodovat s mission_name v gv_expedition_mission_cost.  
-* ilvl = Požadovaný ilvl, při kterém se mise zobrazí v katalogu. Musí mít konkrétní hodnotu z gv_expedition_gear_catalog.  
+* mission_name = Musí se shodovat s `mission_name` v `gv_expedition_mission_cost`.  
+* ilvl = Požadovaný ilvl, při kterém se mise zobrazí v katalogu. Musí mít konkrétní hodnotu z `gv_expedition_gear_catalog`.  
 * heroes = Minimální počet hrdinů potřebných k odeslání na misi a zobrazení v katalogu.  
 
 ---
 
 # Nastavení úkolů [DB]
 ## gv_guild_quests [LOG]
+Záznam aktivních úkolů pro každou guildu, která je má odemčené.  
+
 ## gv_quest_catalog
+* id = Katalogové číslo  
+* reset_type = Volba, jestli je to denní nebo týdenní úkol: `daily` `weekly`    
+* quest_type = Volba, jaký typ úkolu to bude, a podle toho se vyplňují další sloupce  
+  * kill_boss_normal = Zabíjení dungeon bossů (počítá i Heroic bossy). Nastavuje se pouze `quest_count`  
+  * kill_boss_heroic = Zabíjení Heroic dungeon bossů. Nastavuje se pouze `quest_count`  
+  * kill_creature = Zabíjení specifických monster (lze rozšířit v `gv_quest_creature_multi`). Nastavuje se pouze `creature_entry`, `quest_count`  
+  * kill_creature_type = Zabíjení specifického typu monster. Nastavuje se pouze `creature_type`, `quest_count`  
+    * beast  
+    * undead  
+    * elemental  
+    * demon  
+    * dragonkin  
+    * giant  
+    * humanoid  
+    * critter  
+    * mechanical  
+  * pvp_kill = Počítá se pouze honorable kill. Nastavuje se pouze `quest_count`  
+  * loot_herbal/ores/skinning/fish = Sbírání kytek, těžba veinů, stahování kůže a fishing. Nastavuje se pouze `quest_count`  
+  * craft_alchemy/blacksmithing/leatherworking/inscription/tailoring/jewelcrafting/engineering/cooking = Jakákoli výroba ve vybrané profesi. Nastavuje se pouze `quest_count`  
+  * enchant = Očarování předmětů. Nastavuje se pouze `quest_count`  
+  * disenchant = Rozebírání předmětů. Nastavuje se pouze `quest_count`   
+  * craft_item = Výroba specifického předmětu. Nastavuje se `item_entry`, `quest_count`   
+* creature_entry = Vyplňuje se pouze pro typ úkolu `kill_creature`, jinak musí být `0`  
+* creature_type = Vyplňuje se pouze pro typ úkolu `kill_creature_type`, jinak musí být prázdné  
+* item_entry = Vyplňuje se pouze pro typ úkolu `craft_item`, jinak musí být `0`  
+* quest_count = Potřebné množství pro dokončení úkolu   
+* required_expansion = `expansion_key` z `gv_upgrade_catalog` – úkol nebude guilda dostávat, dokud nebude mít zakoupené rozšíření.   
+* reward1..5 = Zde je možnost zvolit samostatný typ materiálu nebo náhodný roll. Také je možnost zadat přímo itemID, který chcete dát za odměnu, předměty se pak posílají Guild Masterovi poštou.   
+  * material1  
+  * material2  
+  * material3  
+  * material4  
+  * random = Náhodně vybere 2–4 materiály, mezi které rozpočítá následné min-max množství. 
+* reward1_count..5 = Množství předmětů/materiálu  
+* enabled = Pokud je 0, quest se nedostane do poolu.  
+
 ## gv_quest_creature_multi
+Tato tabulka slouží jako rozšíření, pokud chcete pro typ úkolu `kill_creature` mít více monster.  
+* quest_id = Musí se shodovat s úkolem v `gv_quest_catalog` a úkol musí být typu `kill_creature`  
+* creature_entry = Creature ID, u kterého to má počítat zabití.  
 
 ---
 

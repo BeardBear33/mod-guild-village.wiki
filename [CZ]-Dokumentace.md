@@ -327,7 +327,7 @@ Seznam zakoupených vylepšení pro každou guildu.
 
 ---
 
-# Nastavení teleportéru [DB]
+# Teleport příkaz [DB]
 ## gv_teleport_player [LOG]
 Zapisuje nový teleportační bod pro hráče při použití příkazu `.v tp set`.  
 

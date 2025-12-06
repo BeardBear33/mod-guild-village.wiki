@@ -305,8 +305,13 @@ Tato tabulka slouží jako rozšíření, pokud chcete pro typ úkolu `kill_crea
 
 # Nastavení produkce [DB]
 ## gv_production_active [LOG]
+Seznam aktivních produkcí pro každou guildu.   
+
 ## gv_production_catalog
+Nastavení cen pro vylepšení produkce, lze upravovat jen `label_cs`, `label_en`, `cost_material1..4`.  
+
 ## gv_production_upgrade [LOG]
+Seznam zakoupených vylepšení pro každou guildu. 
 
 ---
 

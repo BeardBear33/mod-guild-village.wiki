@@ -317,9 +317,19 @@ Seznam zakoupených vylepšení pro každou guildu.
 
 # Nastavení teleportační platformy [DB]
 ## gv_teleport_menu
+* id = Katalogové číslo  
+* teleporter_entry = Musí být vždy 990203  
+* label_cs = Název položky v menu (nesmí být prázdné).  
+* label_en = Název položky v menu (nesmí být prázdné).  
+* x/y/z/o = Pozice, na kterou vás to teleportuje (obvykle na pozici další přidané platformy v `gv_expansion_gameobjects`)  
+* sort_index = Řazení řádků v menu teleportéru.  
+* expansion_required = Pokud se má teleport odemknout až s nějakým rozšířením. `expansion_key` z `gv_upgrade_catalog`  
 
 ---
 
-# Teleport příkaz [DB]
+# Nastavení teleportéru [DB]
 ## gv_teleport_player [LOG]
+Zapisuje nový teleportační bod pro hráče při použití příkazu `.v tp set`.  
+
 ## gv_teleport_back [LOG]
+Zapisuje návratovou pozici po použití příkazu `.v tp` pro příkaz `.v back`.  

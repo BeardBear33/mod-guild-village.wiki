@@ -304,10 +304,15 @@ This table is used as an extension if you want to have more creatures for a `kil
 
 ---
 
-# Nastavení produkce [DB]
-## gv_production_active
+# Production settings [DB]
+## gv_production_active [LOG]
+List of active productions for each guild.   
+
 ## gv_production_catalog
-## gv_production_upgrade
+Price settings for production upgrades; only `label_cs`, `label_en`, `cost_material1..4` should be edited.  
+
+## gv_production_upgrade [LOG]
+List of purchased upgrades for each guild.   
 
 ---
 

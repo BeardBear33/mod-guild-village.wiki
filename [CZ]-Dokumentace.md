@@ -1,4 +1,4 @@
-# **Příkazy**
+# ***Příkazy***
 ## Příkazy pro hráče
 .village teleport / tp  
 .v teleport / tp  

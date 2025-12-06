@@ -45,6 +45,10 @@
 > If more than one quest is enabled, pagination is used to switch between the quest pages.  
 > Example: .village questweekly 5  
 
+.village aoeloot  
+.v aoeloot  
+➝ Toggles AoE loot on or off  
+
 ## Admin Commands  
 .gv list [PAGE]   
 ➝ Lists the guild name and its ID  
@@ -252,10 +256,51 @@ On the first installation of the module, a seed is performed for all current gui
 
 ---
 
-# Nastavení úkolů [DB]
-## gv_guild_quests
+# Quest settings [DB]
+## gv_guild_quests [LOG]
+Record of active quests for each guild that has them unlocked.  
+
 ## gv_quest_catalog
+* id = Catalog number  
+* reset_type = Choice whether it is a daily or weekly quest: `daily` `weekly`    
+* quest_type = Choice of what type of quest it will be; based on this, other columns are filled in  
+  * kill_boss_normal = Killing dungeon bosses (also counts Heroic bosses). Only `quest_count` is set  
+  * kill_boss_heroic = Killing Heroic dungeon bosses. Only `quest_count` is set  
+  * kill_creature = Killing specific creatures (can be extended in `gv_quest_creature_multi`). Only `creature_entry`, `quest_count` are set  
+  * kill_creature_type = Killing a specific type of creature. Only `creature_type`, `quest_count` are set  
+    * beast  
+    * undead  
+    * elemental  
+    * demon  
+    * dragonkin  
+    * giant  
+    * humanoid  
+    * critter  
+    * mechanical  
+  * pvp_kill = Only honorable kills are counted. Only `quest_count` is set  
+  * loot_herbal/ores/skinning/fish = Gathering herbs, mining veins, skinning and fishing. Only `quest_count` is set  
+  * craft_alchemy/blacksmithing/leatherworking/inscription/tailoring/jewelcrafting/engineering/cooking = Any crafting within the selected profession. Only `quest_count` is set  
+  * enchant = Enchanting items. Only `quest_count` is set  
+  * disenchant = Disenchanting items. Only `quest_count` is set   
+  * craft_item = Crafting a specific item. `item_entry` and `quest_count` are set   
+* creature_entry = Filled in only for quest type `kill_creature`, otherwise it must be `0`  
+* creature_type = Filled in only for quest type `kill_creature_type`, otherwise it must be empty  
+* item_entry = Filled in only for quest type `craft_item`, otherwise it must be `0`  
+* quest_count = Required amount to complete the quest   
+* required_expansion = `expansion_key` from `gv_upgrade_catalog` – the guild will not receive the quest until it has purchased the expansion.   
+* reward1..5 = Here you can choose an individual material type or a random roll. You can also directly specify the itemID you want to give as a reward; items are then sent to the Guild Master by mail.   
+  * material1  
+  * material2  
+  * material3  
+  * material4  
+  * random = Randomly selects 2–4 materials and distributes the subsequent min-max amount between them. 
+* reward1_count..5 = Number of items/materials  
+* enabled = If 0, the quest will not be added to the pool.  
+
 ## gv_quest_creature_multi
+This table is used as an extension if you want to have more creatures for a `kill_creature` type quest.  
+* quest_id = Must match the quest in `gv_quest_catalog`, and the quest must be of type `kill_creature`  
+* creature_entry = Creature ID for which kills should be counted.  
 
 ---
 

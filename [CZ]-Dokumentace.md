@@ -54,6 +54,11 @@
 ➝ Vypíše název guildy a její ID   
 Příklad: .gv list 15  
 
+.gv init [GuildID]
+➝ Kontrola a respawn pro chybějící creatures a gameobjects
+Příklad (Kompletní kontrola): .gv init 
+Příklad (Specifická kontrola podle GuildID): .gv init 66 
+
 .gv set <GUILDID> <material1|2|3|4> <50>  
 ➝ Přidá nebo odebere material guildě  
 Příklad: .gv set 46 material2 50  

@@ -59,7 +59,7 @@ Example: .gv list 15
 Example (Full Scan): .gv init 
 Example (Specific scan based on GuildID): .gv init 66 
 
-.gv set <GUILDID> <material1|2|3|4> <50>  
+.gv set <GUILDID> <all|material1|2|3|4> <50>  
 ➝ Adds or removes materials for a guild  
 Example: .gv set 46 material2 50  
 Example: .gv set 42 material3 -50  

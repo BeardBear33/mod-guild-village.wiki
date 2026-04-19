@@ -59,7 +59,7 @@ Příklad: .gv list 15
 Příklad (Kompletní kontrola): .gv init 
 Příklad (Specifická kontrola podle GuildID): .gv init 66 
 
-.gv set <GUILDID> <material1|2|3|4> <50>  
+.gv set <GUILDID> <all|material1|2|3|4> <50>  
 ➝ Přidá nebo odebere material guildě  
 Příklad: .gv set 46 material2 50  
 Příklad: .gv set 42 material3 -50  

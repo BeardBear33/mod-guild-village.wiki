@@ -80,24 +80,12 @@ Example: `.gv delete 42`
 ➝ Resets the entire village for the specified guild: instantly despawns creatures and objects in its **phaseMask** on map **37**, deletes related records (`customs.gv_upgrades`, `creature`, `gameobject`, resets `timber/stone/iron/crystal` in `customs.gv_currency`), and then **reinstalls** the base layout (`base`).  
 Example: `.gv reset 48`
 
-.gv creature ENTRY [MOVEMENTTYPE SPAWNDIST SPAWNTIMESECS]  
-➝ Adds a **creature template** to `customs.gv_creature_template` for the **base** layout on map **37** at the player’s current position.  
-Defaults (if not specified): `MOVEMENTTYPE=1`, `SPAWNDIST=15`, `SPAWNTIMESECS=300`.  
-Example (entry only): `.gv creature 12345`  
-Example (all parameters): `.gv creature 12345 0 5 600`
-
 .gv excreature EXPANSIONKEY ENTRY FACTION [MOVEMENTTYPE SPAWNDIST SPAWNTIMESECS]  
 ➝ Adds an **expansion creature template** to `customs.gv_expansion_creatures` (`expansion_key`), map **37**, at player position.  
 `FACTION` can be `0/1/2` or `both/alliance/horde`.  
 Defaults: `MOVEMENTTYPE=0`, `SPAWNDIST=0`, `SPAWNTIMESECS=300`.  
 Example (minimum): `.gv excreature vendor_armorer 12345 both`  
 Example (full): `.gv excreature vendor_armorer 12345 alliance 1 10 900`
-
-.gv object ENTRY [SPAWNTIMESECS]  
-➝ Adds a **gameobject template** to `customs.gv_gameobject_template` for the **base** layout on map **37** at the player’s current position. Rotation is set to `0/0/0/0`.  
-Default: `SPAWNTIMESECS=0`.  
-Example (default): `.gv object 178123`  
-Example (with respawn): `.gv object 178123 120`
 
 .gv exobject EXPANSIONKEY ENTRY FACTION [SPAWNTIMESECS]  
 ➝ Adds an **expansion gameobject template** to `customs.gv_expansion_gameobjects` (`expansion_key`), map **37**, at player’s position. Rotation `0/0/0/0`.  
